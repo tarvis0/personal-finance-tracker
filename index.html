@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Finance Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Personal Finance Tracker</h1>
+            <nav>
+                <button id="dashboard-tab" class="nav-btn active">Dashboard</button>
+                <button id="transactions-tab" class="nav-btn">Transactions</button>
+                <button id="budgets-tab" class="nav-btn">Budgets</button>
+                <button id="reports-tab" class="nav-btn">Reports</button>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="tab-content active">
+                <div class="summary-cards">
+                    <div class="card">
+                        <h3>Total Balance</h3>
+                        <p class="amount" id="total-balance">$0.00</p>
+                    </div>
+                    <div class="card">
+                        <h3>Monthly Income</h3>
+                        <p class="amount income" id="monthly-income">$0.00</p>
+                    </div>
+                    <div class="card">
+                        <h3>Monthly Expenses</h3>
+                        <p class="amount expense" id="monthly-expenses">$0.00</p>
+                    </div>
+                    <div class="card">
+                        <h3>Budget Remaining</h3>
+                        <p class="amount" id="budget-remaining">$0.00</p>
+                    </div>
+                </div>
+
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <h3>Spending by Category</h3>
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Monthly Trends</h3>
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Transactions Section -->
+            <section id="transactions" class="tab-content">
+                <div class="section-header">
+                    <h2>Transactions</h2>
+                    <button id="add-transaction-btn" class="btn-primary">Add Transaction</button>
+                </div>
+
+                <div class="transaction-form" id="transaction-form" style="display: none;">
+                    <h3>Add New Transaction</h3>
+                    <form id="transaction-form-element">
+                        <div class="form-row">
+                            <label for="transaction-type">Type:</label>
+                            <select id="transaction-type" required>
+                                <option value="expense">Expense</option>
+                                <option value="income">Income</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <label for="transaction-amount">Amount:</label>
+                            <input type="number" id="transaction-amount" step="0.01" required>
+                        </div>
+                        <div class="form-row">
+                            <label for="transaction-category">Category:</label>
+                            <select id="transaction-category" required>
+                                <option value="food">Food & Dining</option>
+                                <option value="transportation">Transportation</option>
+                                <option value="shopping">Shopping</option>
+                                <option value="entertainment">Entertainment</option>
+                                <option value="bills">Bills & Utilities</option>
+                                <option value="healthcare">Healthcare</option>
+                                <option value="education">Education</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <label for="transaction-description">Description:</label>
+                            <input type="text" id="transaction-description" required>
+                        </div>
+                        <div class="form-row">
+                            <label for="transaction-date">Date:</label>
+                            <input type="date" id="transaction-date" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Add Transaction</button>
+                            <button type="button" id="cancel-transaction" class="btn-secondary">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="transaction-filters">
+                    <input type="text" id="search-transactions" placeholder="Search transactions...">
+                    <select id="filter-category">
+                        <option value="">All Categories</option>
+                        <option value="food">Food & Dining</option>
+                        <option value="transportation">Transportation</option>
+                        <option value="shopping">Shopping</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="bills">Bills & Utilities</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="education">Education</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="transaction-list" id="transaction-list">
+                    <!-- Transactions will be dynamically loaded here -->
+                </div>
+            </section>
+
+            <!-- Budgets Section -->
+            <section id="budgets" class="tab-content">
+                <div class="section-header">
+                    <h2>Budget Management</h2>
+                    <button id="add-budget-btn" class="btn-primary">Set Budget</button>
+                </div>
+
+                <div class="budget-form" id="budget-form" style="display: none;">
+                    <h3>Set Category Budget</h3>
+                    <form id="budget-form-element">
+                        <div class="form-row">
+                            <label for="budget-category">Category:</label>
+                            <select id="budget-category" required>
+                                <option value="food">Food & Dining</option>
+                                <option value="transportation">Transportation</option>
+                                <option value="shopping">Shopping</option>
+                                <option value="entertainment">Entertainment</option>
+                                <option value="bills">Bills & Utilities</option>
+                                <option value="healthcare">Healthcare</option>
+                                <option value="education">Education</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <label for="budget-amount">Monthly Budget:</label>
+                            <input type="number" id="budget-amount" step="0.01" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Set Budget</button>
+                            <button type="button" id="cancel-budget" class="btn-secondary">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="budget-list" id="budget-list">
+                    <!-- Budget items will be dynamically loaded here -->
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports" class="tab-content">
+                <h2>Financial Reports</h2>
+                <div class="report-filters">
+                    <label for="report-period">Period:</label>
+                    <select id="report-period">
+                        <option value="current-month">Current Month</option>
+                        <option value="last-month">Last Month</option>
+                        <option value="last-3-months">Last 3 Months</option>
+                        <option value="last-6-months">Last 6 Months</option>
+                        <option value="year-to-date">Year to Date</option>
+                    </select>
+                    <button id="generate-report" class="btn-primary">Generate Report</button>
+                </div>
+
+                <div class="report-content" id="report-content">
+                    <div class="report-summary">
+                        <h3>Summary</h3>
+                        <p>Select a period and click "Generate Report" to view your financial summary.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
